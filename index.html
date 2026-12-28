@@ -54,19 +54,33 @@
 
     <!-- Start Screen -->
     <div id="startScreen" class="overlay">
-      <div class="modal">
-        <div class="eclipse-badge">SOLAR ECLIPSE SECTOR 09</div>
+      <div class="modal start-modal">
+        <div class="start-top-bar">
+          <div class="eclipse-badge">SOLAR ECLIPSE SECTOR 09</div>
+          <button id="startMuteBtn" class="sound-pill" title="Toggle Sound (M)">
+            <span id="startMuteIcon">🔊</span>
+            <span id="startMuteLabel">SOUND ON</span>
+          </button>
+        </div>
+
+        <div class="eclipse-emblem" aria-hidden="true">
+          <div class="emblem-corona"></div>
+          <div class="emblem-moon"></div>
+        </div>
+
         <h1>ECLIPSE<br /><span>CENTRIFUGE</span></h1>
         <p class="subtitle">
           Ride the inner wall of a spinning orbital centrifuge. Launch across the zero-G core to dodge plasma barriers and harvest eclipse orbs.
         </p>
+
         <div class="controls-grid">
           <div class="ctrl"><kbd>A</kbd> / <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd><span>Drive along ring</span></div>
           <div class="ctrl"><kbd>SPACE</kbd> / <kbd>W</kbd><span>Launch across core</span></div>
           <div class="ctrl"><kbd>SHIFT</kbd><span>Overdrive Boost</span></div>
           <div class="ctrl"><kbd>P</kbd> / <kbd>M</kbd><span>Pause / Mute</span></div>
         </div>
-        <button id="startBtn" class="primary-btn">INITIATE LAUNCH</button>
+
+        <button id="startBtn" class="primary-btn play-btn">▶ PLAY</button>
       </div>
     </div>
 

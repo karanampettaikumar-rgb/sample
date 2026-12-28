@@ -24,6 +24,9 @@
   const restartFromPauseBtn = document.getElementById('restartFromPauseBtn');
   const restartBtn = document.getElementById('restartBtn');
   const muteBtn = document.getElementById('muteBtn');
+  const startMuteBtn = document.getElementById('startMuteBtn');
+  const startMuteIcon = document.getElementById('startMuteIcon');
+  const startMuteLabel = document.getElementById('startMuteLabel');
   const pauseBtn = document.getElementById('pauseBtn');
 
   // Audio Synthesizer (Web Audio API)
@@ -703,6 +706,11 @@
   function toggleMute() {
     audio.muted = !audio.muted;
     muteBtn.textContent = audio.muted ? '🔇' : '🔊';
+    if (startMuteIcon && startMuteLabel && startMuteBtn) {
+      startMuteIcon.textContent = audio.muted ? '🔇' : '🔊';
+      startMuteLabel.textContent = audio.muted ? 'SOUND OFF' : 'SOUND ON';
+      startMuteBtn.classList.toggle('muted', audio.muted);
+    }
   }
 
   startBtn.addEventListener('click', startGame);
@@ -711,6 +719,7 @@
   resumeBtn.addEventListener('click', togglePause);
   pauseBtn.addEventListener('click', togglePause);
   muteBtn.addEventListener('click', toggleMute);
+  if (startMuteBtn) startMuteBtn.addEventListener('click', toggleMute);
 
   window.addEventListener('resize', resize);
   resize();

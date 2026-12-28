@@ -188,6 +188,87 @@ canvas {
   max-width: 400px;
 }
 
+.start-modal {
+  padding: 28px 34px 32px;
+}
+
+.start-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.start-top-bar .eclipse-badge {
+  margin-bottom: 0;
+}
+
+.sound-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(56, 232, 255, 0.1);
+  border: 1px solid rgba(56, 232, 255, 0.35);
+  color: var(--cyan);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.sound-pill:hover {
+  background: rgba(56, 232, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.sound-pill.muted {
+  color: var(--text-dim);
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.eclipse-emblem {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emblem-corona {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 190, 59, 0.85) 35%, rgba(255, 110, 40, 0.25) 65%, transparent 75%);
+  animation: coronaPulse 3s ease-in-out infinite;
+}
+
+.emblem-moon {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #06070c;
+  border: 2px solid rgba(255, 210, 120, 0.8);
+  box-shadow: 0 0 18px rgba(255, 190, 59, 0.45);
+}
+
+@keyframes coronaPulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+
+.play-btn {
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+
 .eclipse-badge {
   display: inline-block;
   font-size: 11px;
