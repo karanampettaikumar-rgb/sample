@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eclipse Centrifuge — 2D Orbital Vehicle Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Top HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-left">
+        <div class="stat-box">
+          <span class="label">SCORE</span>
+          <span id="scoreVal" class="value">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">COMBO</span>
+          <span id="comboVal" class="value accent-gold">x1</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">RPM</span>
+          <span id="rpmVal" class="value accent-cyan">12</span>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="bar-group">
+          <span class="bar-label">HULL</span>
+          <div class="bar-track">
+            <div id="hullBar" class="bar-fill hull-fill"></div>
+          </div>
+        </div>
+        <div class="bar-group">
+          <span class="bar-label">BOOST</span>
+          <div class="bar-track">
+            <div id="boostBar" class="bar-fill boost-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="stat-box">
+          <span class="label">BEST</span>
+          <span id="bestVal" class="value">0</span>
+        </div>
+        <button id="muteBtn" class="icon-btn" title="Toggle Sound (M)">🔊</button>
+        <button id="pauseBtn" class="icon-btn" title="Pause (P)">⏸</button>
+      </div>
+    </div>
+
+    <!-- Start Screen -->
+    <div id="startScreen" class="overlay">
+      <div class="modal">
+        <div class="eclipse-badge">SOLAR ECLIPSE SECTOR 09</div>
+        <h1>ECLIPSE<br /><span>CENTRIFUGE</span></h1>
+        <p class="subtitle">
+          Ride the inner wall of a spinning orbital centrifuge. Launch across the zero-G core to dodge plasma barriers and harvest eclipse orbs.
+        </p>
+        <div class="controls-grid">
+          <div class="ctrl"><kbd>A</kbd> / <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd><span>Drive along ring</span></div>
+          <div class="ctrl"><kbd>SPACE</kbd> / <kbd>W</kbd><span>Launch across core</span></div>
+          <div class="ctrl"><kbd>SHIFT</kbd><span>Overdrive Boost</span></div>
+          <div class="ctrl"><kbd>P</kbd> / <kbd>M</kbd><span>Pause / Mute</span></div>
+        </div>
+        <button id="startBtn" class="primary-btn">INITIATE LAUNCH</button>
+      </div>
+    </div>
+
+    <!-- Pause Screen -->
+    <div id="pauseScreen" class="overlay hidden">
+      <div class="modal compact">
+        <h2>SYSTEM PAUSED</h2>
+        <p class="subtitle">Centrifuge stabilized.</p>
+        <button id="resumeBtn" class="primary-btn">RESUME</button>
+        <button id="restartFromPauseBtn" class="secondary-btn">RESTART</button>
+      </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameOverScreen" class="overlay hidden">
+      <div class="modal compact">
+        <div class="eclipse-badge danger">HULL BREACH</div>
+        <h2>CENTRIFUGE LOST</h2>
+        <div class="final-stats">
+          <div class="final-stat">
+            <span>FINAL SCORE</span>
+            <strong id="finalScore">0</strong>
+          </div>
+          <div class="final-stat">
+            <span>HIGH SCORE</span>
+            <strong id="finalBest" class="accent-gold">0</strong>
+          </div>
+          <div class="final-stat">
+            <span>PEAK RPM</span>
+            <strong id="finalRpm" class="accent-cyan">0</strong>
+          </div>
+        </div>
+        <button id="restartBtn" class="primary-btn">RELAUNCH</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
